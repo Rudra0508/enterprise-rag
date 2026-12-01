@@ -4,7 +4,24 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "authlib>=1.9.10",
+    "email-validator>=2.4.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "itsdangerous>=2.2.0",
+    "psycopg[binary]>=3.3.9",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
+    "redis>=8.2.0",
+    "rq>=3.0.1",
+    "sqlalchemy>=2.1.9",
+    "uvicorn[standard]>=0.55.0",
+]
 
 [project.scripts]
 enterprise-rag = "enterprise_rag:main"
@@ -12,3 +29,10 @@ enterprise-rag = "enterprise_rag:main"
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
