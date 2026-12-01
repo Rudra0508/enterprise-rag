@@ -1,0 +1,22 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  SECRET_KEY: ci-test-key
+  DATABASE_URL: postgresql+psycopg://rag:rag@localhost:5432/rag
+  REDIS_URL: redis://localhost:6379/0
+  QDRANT_URL: http://localhost:6333
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
