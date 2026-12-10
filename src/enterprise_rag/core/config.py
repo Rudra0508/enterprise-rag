@@ -1,3 +1,4 @@
+# src/enterprise_rag/core/config.py
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +12,29 @@ class Settings(BaseSettings):
     qdrant_url: str
     smtp_host: str = "localhost"
     smtp_port: int = 1025
+
+    email_from: str = "no-reply@enterprise-rag.local"
+    frontend_url: str = "http://localhost:3000"
+
+    # Access token / sessions
+    access_token_minutes: int = 15
+    refresh_token_days: int = 7
+    cookie_secure: bool = False  # set COOKIE_SECURE=true when served over HTTPS
+
+    # OTP
+    otp_ttl_seconds: int = 600
+    otp_max_attempts: int = 5
+    otp_resend_cooldown_seconds: int = 60
+    otp_max_per_hour: int = 5
+
+    # Login protection
+    max_failed_logins: int = 5
+    lockout_minutes: int = 15
+    auth_rate_limit_per_minute: int = 10
+
+    # Password reset
+    reset_token_ttl_seconds: int = 1800
+    reset_cooldown_seconds: int = 60
 
 
 settings = Settings()
