@@ -36,5 +36,17 @@ class Settings(BaseSettings):
     reset_token_ttl_seconds: int = 1800
     reset_cooldown_seconds: int = 60
 
+    # Workspaces
+    max_workspaces_per_user: int = 10
+
+    # Documents and ingestion
+    upload_dir: str = "uploads_data"
+    max_upload_mb: int = 20
+    chunk_size: int = 1000  # characters
+    chunk_overlap: int = 150
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    qdrant_collection: str = "document_chunks"
+    ingestion_timeout_seconds: int = 900
+
 
 settings = Settings()
