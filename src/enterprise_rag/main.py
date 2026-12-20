@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from enterprise_rag.api.auth import router as auth_router
+from enterprise_rag.api.chat import router as chat_router
 from enterprise_rag.api.documents import router as documents_router
 from enterprise_rag.api.knowledge_bases import router as knowledge_bases_router
 from enterprise_rag.api.users import router as users_router
@@ -24,6 +25,7 @@ app.include_router(
     prefix="/api/v1/workspaces/{workspace_id}/knowledge-bases",
     tags=["knowledge bases"],
 )
+app.include_router(chat_router, prefix="/api/v1/workspaces/{workspace_id}", tags=["chat"])
 app.include_router(
     documents_router,
     prefix="/api/v1/workspaces/{workspace_id}/knowledge-bases/{kb_id}/documents",

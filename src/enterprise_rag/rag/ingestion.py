@@ -45,7 +45,8 @@ def run_ingestion(db: Session, document_id: uuid.UUID, store, embedder) -> None:
         path = file_path(document)
         blocks = parse_file(path, path.suffix)
         chunks = chunk_blocks(blocks, settings.chunk_size, settings.chunk_overlap)
-        vectors = embedder.embed([c.text for c in chunks])
+        texts = [c.text for c in chunks]
+        vectors, keyword_vectors = embedder.embed(texts), embedder.embed_sparse(texts)
         payloads = [
             {
                 "workspace_id": str(document.workspace_id),
@@ -62,7 +63,7 @@ def run_ingestion(db: Session, document_id: uuid.UUID, store, embedder) -> None:
             for i, c in enumerate(chunks)
         ]
         store.delete_document(document.id)
-        store.upsert(document.id, vectors, payloads)
+        store.upsert(document.id, vectors, keyword_vectors, payloads)
     except Exception as exc:
         known = isinstance(exc, ParseError)
         logger.exception("Ingestion failed document_id=%s", document_id)

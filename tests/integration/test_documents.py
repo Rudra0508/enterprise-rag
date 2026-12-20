@@ -3,6 +3,7 @@ import uuid
 
 import pytest
 from qdrant_client import QdrantClient
+from qdrant_client.models import SparseVector
 from test_workspaces import BASE, create_kb, create_workspace, register
 
 from enterprise_rag.core.config import settings
@@ -16,6 +17,9 @@ from enterprise_rag.rag.vector_store import VectorStore, get_vector_store
 class FakeEmbedder:
     def embed(self, texts):
         return [[1.0, float(len(t)), 0.5] for t in texts]
+
+    def embed_sparse(self, texts):
+        return [SparseVector(indices=[1], values=[1.0]) for _ in texts]
 
 
 @pytest.fixture

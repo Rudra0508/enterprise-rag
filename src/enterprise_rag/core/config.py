@@ -45,8 +45,21 @@ class Settings(BaseSettings):
     chunk_size: int = 1000  # characters
     chunk_overlap: int = 150
     embedding_model: str = "BAAI/bge-small-en-v1.5"
-    qdrant_collection: str = "document_chunks"
+    qdrant_collection: str = "document_chunks_v2"  # v2 = dense + keyword vectors
+    sparse_model: str = "Qdrant/bm25"
+    hybrid_candidates: int = 20  # how many hits each search contributes before merging
     ingestion_timeout_seconds: int = 900
+
+    # Question answering
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "granite4.2:8b"
+    ollama_keep_alive: str = "30m"  # how long the model stays loaded after a question
+    llm_timeout_seconds: float = 180.0  # the first question is slow while the model loads
+    retrieval_top_k: int = 5
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 20  # how many merged hits the reranker looks at
+    min_rerank_score: float = 0.0  # below this the reranker thinks the chunk does not answer it
+    max_retrieval_retries: int = 2  # extra searches with new wording when evidence is weak
 
 
 settings = Settings()
