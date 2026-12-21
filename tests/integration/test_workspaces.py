@@ -290,9 +290,12 @@ def test_admin_can_rename_and_delete_workspace(client, alice):
 def test_non_admin_cannot_rename_or_delete_workspace(client, alice, bob):
     ws = create_workspace(client, alice)
     add_member(client, alice, ws["id"], "bob@example.com", "editor")
-    assert client.patch(
-        f"{BASE}/workspaces/{ws['id']}", json={"name": "Changed"}, headers=bob
-    ).status_code == 403
+    assert (
+        client.patch(
+            f"{BASE}/workspaces/{ws['id']}", json={"name": "Changed"}, headers=bob
+        ).status_code
+        == 403
+    )
     assert client.delete(f"{BASE}/workspaces/{ws['id']}", headers=bob).status_code == 403
 
 
@@ -303,9 +306,12 @@ def test_knowledge_base_can_be_deleted(client, alice):
         f"{BASE}/workspaces/{ws['id']}/knowledge-bases/{kb['id']}", headers=alice
     )
     assert removed.status_code == 200, removed.text
-    assert client.get(
-        f"{BASE}/workspaces/{ws['id']}/knowledge-bases/{kb['id']}", headers=alice
-    ).status_code == 404
+    assert (
+        client.get(
+            f"{BASE}/workspaces/{ws['id']}/knowledge-bases/{kb['id']}", headers=alice
+        ).status_code
+        == 404
+    )
 
 
 def test_same_knowledge_base_name_allowed_in_different_workspaces(client, alice, bob):

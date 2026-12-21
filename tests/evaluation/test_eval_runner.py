@@ -114,13 +114,17 @@ def test_full_pipeline_evaluation_scores_answers_and_refusals():
 
 def test_answer_evaluation_rejects_an_explicit_forbidden_claim():
     question = Question(
-        id="meal-claim", type="lookup", question="What is the meal allowance?",
-        files=["travel_policy.txt"], answer_contains=["3,000"],
+        id="meal-claim",
+        type="lookup",
+        question="What is the meal allowance?",
+        files=["travel_policy.txt"],
+        answer_contains=["3,000"],
         answer_forbidden=["meal amount is a flat payment"],
     )
     answer = SimpleNamespace(
         text="The allowance is INR 3,000 per day. The meal amount is a flat payment.",
-        insufficient=False, citations=[{"filename": "travel_policy.txt"}],
+        insufficient=False,
+        citations=[{"filename": "travel_policy.txt"}],
     )
     result = SimpleNamespace(answer=answer, attempts=1, model_calls=1)
     rows = evaluate_answers([question], lambda _text: result)
@@ -132,13 +136,17 @@ def test_answer_evaluation_rejects_an_explicit_forbidden_claim():
 
 def test_answer_evaluation_accepts_a_corrected_answer_with_no_forbidden_claim():
     question = Question(
-        id="meal-claim", type="lookup", question="What is the meal allowance?",
-        files=["travel_policy.txt"], answer_contains=["3,000"],
+        id="meal-claim",
+        type="lookup",
+        question="What is the meal allowance?",
+        files=["travel_policy.txt"],
+        answer_contains=["3,000"],
         answer_forbidden=["meal amount is a flat payment"],
     )
     answer = SimpleNamespace(
         text="The meal allowance is INR 3,000 per day.",
-        insufficient=False, citations=[{"filename": "travel_policy.txt"}],
+        insufficient=False,
+        citations=[{"filename": "travel_policy.txt"}],
     )
     result = SimpleNamespace(answer=answer, attempts=1, model_calls=1)
     rows = evaluate_answers([question], lambda _text: result)
