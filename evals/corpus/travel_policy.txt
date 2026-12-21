@@ -1,0 +1,16 @@
+Acme Travel Policy
+
+1. Flights
+Employees fly economy class for flights shorter than 6 hours. Business class is allowed only for flights longer than 6 hours and needs written approval from a vice president. Flights must be booked at least 14 days before departure through the Acme travel desk.
+
+2. Hotels
+Domestic hotel stays are reimbursed up to INR 6,000 per night. International hotel stays are reimbursed up to INR 15,000 per night. Hotels must be booked through the Acme travel desk unless the desk has no availability.
+
+3. Meals and local transport
+Meal allowance is INR 1,200 per day for domestic trips and INR 3,000 per day for international trips. Local taxi costs are reimbursed up to INR 2,000 per day. Employees using a personal car are paid INR 12 per kilometre.
+
+4. Approvals and advances
+A manager can approve trips costing up to INR 50,000. Trips above INR 50,000 need director approval. Employees can request a travel advance of up to 50% of the estimated trip cost.
+
+5. Claiming expenses
+Travel expense claims with receipts must be submitted within 15 days of returning from the trip. Claims submitted later than 30 days are rejected.

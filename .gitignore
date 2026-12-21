@@ -1,7 +1,47 @@
+# Python
 .venv/
+venv/
 __pycache__/
-.env
-*.pyc
-uploads_data/
+*.py[cod]
+*$py.class
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Local data, databases, and generated uploads
+uploads_data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/*.tsbuildinfo
+
+# Evaluation outputs (keep eval questions, corpus, and runner code tracked)
+evals/results/
+
+# Local scratch and generated deliverables
+tmp/
+output/
+*.zip
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

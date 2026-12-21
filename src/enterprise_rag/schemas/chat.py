@@ -14,6 +14,12 @@ class ChatRequest(BaseModel):
     conversation_id: uuid.UUID | None = None
 
 
+class ConversationTitleUpdate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    title: str = Field(min_length=1, max_length=200)
+
+
 class RetrieveRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 

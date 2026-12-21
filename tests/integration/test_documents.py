@@ -1,5 +1,6 @@
 # tests/integration/test_documents.py
 import uuid
+from pathlib import Path
 
 import pytest
 from qdrant_client import QdrantClient
@@ -61,6 +62,21 @@ def test_upload_index_and_delete(env, session_factory):
     assert client.delete(f"{url}/{doc_id}", headers=headers).status_code == 200
     assert store.client.count("test").count == 0
     assert client.get(f"{url}/{doc_id}", headers=headers).status_code == 404
+
+
+def test_deleting_knowledge_base_removes_uploaded_files_and_indexed_chunks(env, session_factory):
+    client, headers, url, store, _ = env
+    doc_id = upload(env).json()["id"]
+    ingest(env, session_factory, doc_id)
+    stored_file = Path(settings.upload_dir) / f"{doc_id}.txt"
+    assert stored_file.exists() and store.client.count("test").count == 1
+
+    kb_url = url.removesuffix("/documents")
+    removed = client.delete(kb_url, headers=headers)
+    assert removed.status_code == 200, removed.text
+    assert not stored_file.exists()
+    assert store.client.count("test").count == 0
+    assert client.get(url, headers=headers).status_code == 404
 
 
 def test_bad_uploads_are_rejected(env):

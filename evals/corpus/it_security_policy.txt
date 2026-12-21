@@ -1,0 +1,16 @@
+Acme IT Security Policy
+
+1. Passwords and access
+Passwords must be at least 12 characters long and must be changed every 90 days. Multi-factor authentication is required for the company email, the VPN and the HR portal. Sharing passwords with anyone, including IT staff, is not allowed.
+
+2. Devices
+Company laptops must be locked when left unattended and use full-disk encryption. A lost or stolen device must be reported to the IT helpdesk within 24 hours. USB storage devices are blocked on company laptops. Employees may not install software that is not listed in the software centre.
+
+3. Remote work
+The VPN must be switched on whenever an employee works from outside the office. Public Wi-Fi may be used only together with the VPN.
+
+4. Phishing and incidents
+Suspicious emails must be reported to security@acme.example and must not be opened or forwarded. Security incidents are investigated within 48 hours of being reported.
+
+5. Data handling
+Data is classified as Public, Internal, Confidential or Restricted. Confidential and Restricted data may only be shared inside the company. Backups run daily and are kept for 30 days.

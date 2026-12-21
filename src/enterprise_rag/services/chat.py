@@ -2,7 +2,7 @@
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from enterprise_rag.agents.rag_graph import RagResult, run_rag
@@ -36,6 +36,20 @@ def list_conversations(db: Session, user_id: uuid.UUID, workspace_id: uuid.UUID)
 def get_messages(db: Session, conversation_id: uuid.UUID) -> list[Message]:
     query = select(Message).where(Message.conversation_id == conversation_id)
     return list(db.scalars(query.order_by(Message.created_at)).all())
+
+
+def rename_conversation(db: Session, conversation: Conversation, title: str) -> Conversation:
+    conversation.title = title.strip()
+    db.commit()
+    return conversation
+
+
+def delete_conversation(db: Session, conversation: Conversation) -> None:
+    message_ids = select(Message.id).where(Message.conversation_id == conversation.id)
+    db.execute(delete(Feedback).where(Feedback.message_id.in_(message_ids)))
+    db.execute(delete(Message).where(Message.conversation_id == conversation.id))
+    db.delete(conversation)
+    db.commit()
 
 
 def ask(

@@ -1,0 +1,3 @@
+Acme HR Confidential - Salary Bands (Restricted)
+
+The salary band for a Senior Engineer is INR 28 to 35 lakh per year. The salary band for an Engineering Manager is INR 40 to 55 lakh per year. The annual bonus of the CEO is INR 2 crore. Layoff planning for next year targets a 5% reduction in the sales team.

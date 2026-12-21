@@ -19,6 +19,7 @@ from enterprise_rag.schemas.chat import (
     ChunkResponse,
     ConversationDetail,
     ConversationSummary,
+    ConversationTitleUpdate,
     FeedbackRequest,
     RetrievalSummary,
     RetrieveRequest,
@@ -122,6 +123,24 @@ def conversation(conversation_id: uuid.UUID, ctx: ViewerAccess, db: DbSession):
         updated_at=found.updated_at,
         messages=chat_service.get_messages(db, found.id),
     )
+
+
+@router.patch("/conversations/{conversation_id}", response_model=ConversationSummary)
+def rename_conversation(
+    conversation_id: uuid.UUID,
+    payload: ConversationTitleUpdate,
+    ctx: ViewerAccess,
+    db: DbSession,
+):
+    found = chat_service.get_conversation(db, ctx.user.id, ctx.workspace.id, conversation_id)
+    return chat_service.rename_conversation(db, found, payload.title)
+
+
+@router.delete("/conversations/{conversation_id}", response_model=MessageResponse)
+def delete_conversation(conversation_id: uuid.UUID, ctx: ViewerAccess, db: DbSession):
+    found = chat_service.get_conversation(db, ctx.user.id, ctx.workspace.id, conversation_id)
+    chat_service.delete_conversation(db, found)
+    return MessageResponse(message="Chat deleted.")
 
 
 @router.post("/messages/{message_id}/feedback", response_model=MessageResponse)

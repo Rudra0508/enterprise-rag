@@ -127,6 +127,21 @@ def test_grounded_answer_has_verified_citation_and_is_saved(env):
     assert messages[1]["citations"][0]["chunk_id"] == data["citations"][0]["chunk_id"]
 
 
+def test_chat_can_be_renamed_and_deleted(env):
+    client, alice, ws, _, _, ask, _ = env
+    created = ask("What is the domestic hotel limit?").json()
+    conversation_id = created["conversation_id"]
+    route = f"{BASE}/workspaces/{ws}/conversations/{conversation_id}"
+
+    renamed = client.patch(route, json={"title": "Hotel policy"}, headers=alice)
+    assert renamed.status_code == 200, renamed.text
+    assert renamed.json()["title"] == "Hotel policy"
+
+    removed = client.delete(route, headers=alice)
+    assert removed.status_code == 200, removed.text
+    assert client.get(route, headers=alice).status_code == 404
+
+
 def test_question_without_evidence_does_not_call_the_model(env):
     _, _, _, _, seed, ask, llm = env
     seed(LEAVE)
@@ -244,6 +259,19 @@ def test_follow_up_is_rewritten_into_a_standalone_search_query(env):
     second = ask("and per night?", conversation_id=first["conversation_id"]).json()
     assert "domestic hotel limit per night" in second["retrieval_summary"]["queries"]
     assert len(llm.rewrites) == 1 and "INR 6,000" in llm.rewrites[0]  # it saw the earlier answer
+
+
+def test_self_contained_follow_up_skips_the_rewrite_call(env):
+    _, _, _, _, seed, ask, llm = env
+    seed(HOTEL)
+    first = ask("What is the domestic hotel limit?").json()
+    second = ask(
+        "What is the domestic hotel limit per night?", conversation_id=first["conversation_id"]
+    ).json()
+    assert second["answer"] == "INR 6,000"
+    assert second["retrieval_summary"]["attempts"] == 1
+    assert second["retrieval_summary"]["model_calls"] == 1
+    assert llm.rewrites == []
 
 
 def test_weak_evidence_retries_with_new_wording_and_then_answers(env):

@@ -1,18 +1,23 @@
 # src/enterprise_rag/api/knowledge_bases.py
 import uuid
+from typing import Annotated
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
 
 from enterprise_rag.api.deps import DbSession, EditorAccess, ViewerAccess
 from enterprise_rag.db.models import KnowledgeBase
+from enterprise_rag.rag.vector_store import VectorStore, get_vector_store
+from enterprise_rag.schemas.auth import MessageResponse
 from enterprise_rag.schemas.workspaces import (
     KnowledgeBaseCreate,
     KnowledgeBaseResponse,
     KnowledgeBaseUpdate,
 )
+from enterprise_rag.services import documents as document_service
 from enterprise_rag.services import workspaces as workspace_service
 
 router = APIRouter()
+Store = Annotated[VectorStore, Depends(get_vector_store)]
 
 
 def _kb_response(kb: KnowledgeBase) -> KnowledgeBaseResponse:
@@ -58,3 +63,17 @@ def update_knowledge_base(
 def archive_knowledge_base(kb_id: uuid.UUID, ctx: EditorAccess, db: DbSession):
     kb = workspace_service.get_knowledge_base(db, ctx.workspace.id, kb_id)
     return _kb_response(workspace_service.archive_knowledge_base(db, kb))
+
+
+@router.delete("/{kb_id}", response_model=MessageResponse)
+def delete_knowledge_base(
+    kb_id: uuid.UUID,
+    ctx: EditorAccess,
+    db: DbSession,
+    store: Store,
+):
+    kb = workspace_service.get_knowledge_base(db, ctx.workspace.id, kb_id)
+    for document in document_service.list_documents(db, kb.id):
+        document_service.delete_document(db, document, store)
+    workspace_service.delete_knowledge_base(db, kb)
+    return MessageResponse(message="Knowledge base deleted.")

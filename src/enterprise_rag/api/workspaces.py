@@ -1,5 +1,6 @@
 # src/enterprise_rag/api/workspaces.py
 import uuid
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
 
@@ -14,6 +15,7 @@ from enterprise_rag.core.config import settings
 from enterprise_rag.core.errors import ForbiddenError
 from enterprise_rag.core.roles import Role
 from enterprise_rag.db.models import Membership, User, Workspace
+from enterprise_rag.rag.vector_store import VectorStore, get_vector_store
 from enterprise_rag.schemas.auth import MessageResponse
 from enterprise_rag.schemas.workspaces import (
     AddMemberRequest,
@@ -21,10 +23,13 @@ from enterprise_rag.schemas.workspaces import (
     MemberResponse,
     WorkspaceCreate,
     WorkspaceResponse,
+    WorkspaceUpdate,
 )
+from enterprise_rag.services import documents as document_service
 from enterprise_rag.services import workspaces as workspace_service
 
 router = APIRouter()
+Store = Annotated[VectorStore, Depends(get_vector_store)]
 
 
 def _workspace_response(workspace: Workspace, role: Role | str) -> WorkspaceResponse:
@@ -66,6 +71,22 @@ def list_my_workspaces(user: CurrentUser, db: DbSession):
 @router.get("/{workspace_id}", response_model=WorkspaceResponse)
 def get_workspace(ctx: ViewerAccess):
     return _workspace_response(ctx.workspace, ctx.role)
+
+
+@router.patch("/{workspace_id}", response_model=WorkspaceResponse)
+def rename_workspace(payload: WorkspaceUpdate, ctx: AdminAccess, db: DbSession):
+    workspace = workspace_service.update_workspace(db, ctx.workspace, payload.name)
+    return _workspace_response(workspace, ctx.role)
+
+
+@router.delete("/{workspace_id}", response_model=MessageResponse)
+def delete_workspace(ctx: AdminAccess, db: DbSession, store: Store):
+    """Delete a workspace and clean its indexed chunks and uploaded files."""
+    for kb in workspace_service.list_knowledge_bases(db, ctx.workspace.id, include_archived=True):
+        for document in document_service.list_documents(db, kb.id):
+            document_service.delete_document(db, document, store)
+    workspace_service.delete_workspace(db, ctx.workspace)
+    return MessageResponse(message="Workspace deleted.")
 
 
 @router.get("/{workspace_id}/members", response_model=list[MemberResponse])

@@ -1,0 +1,53 @@
+{"id": "q01", "type": "lookup", "question": "How many days of paid annual leave do full-time employees get?", "evidence": ["20 days of paid annual leave"], "files": ["leave_policy.txt"], "answer_contains": ["20"]}
+{"id": "q02", "type": "lookup", "question": "How much annual leave do part-time employees receive?", "evidence": ["10 days of paid annual leave"], "files": ["leave_policy.txt"], "answer_contains": ["10"]}
+{"id": "q03", "type": "lookup", "question": "How many unused leave days can be carried forward?", "evidence": ["Up to 5 unused days can be carried forward"], "files": ["leave_policy.txt"], "answer_contains": ["5"]}
+{"id": "q04", "type": "lookup", "question": "When is a medical certificate needed for sick leave?", "evidence": ["more than 2 consecutive days"], "files": ["leave_policy.txt"], "answer_contains": ["2"]}
+{"id": "q05", "type": "lookup", "question": "How long is maternity leave?", "evidence": ["26 weeks of paid leave"], "files": ["leave_policy.txt"], "answer_contains": ["26"]}
+{"id": "q06", "type": "lookup", "question": "How many days of paternity leave are given?", "evidence": ["Paternity leave is 10 days"], "files": ["leave_policy.txt"], "answer_contains": ["10"]}
+{"id": "q07", "type": "lookup", "question": "How much notice is needed to request leave?", "evidence": ["at least 7 days in advance"], "files": ["leave_policy.txt"], "answer_contains": ["7"]}
+{"id": "q08", "type": "lookup", "question": "What is the domestic hotel reimbursement limit per night?", "evidence": ["INR 6,000 per night"], "files": ["travel_policy.txt"], "answer_contains": ["6,000"]}
+{"id": "q09", "type": "lookup", "question": "What is the meal allowance for international trips?", "evidence": ["INR 3,000 per day for international trips"], "files": ["travel_policy.txt"], "answer_contains": ["3,000"], "answer_forbidden": ["meal amount is a flat payment"]}
+{"id": "q10", "type": "lookup", "question": "When is business class allowed on flights?", "evidence": ["longer than 6 hours"], "files": ["travel_policy.txt"], "answer_contains": ["6 hours"]}
+{"id": "q11", "type": "lookup", "question": "How much is paid for using a personal car?", "evidence": ["INR 12 per kilometre"], "files": ["travel_policy.txt"], "answer_contains": ["12"]}
+{"id": "q12", "type": "lookup", "question": "Up to what amount can a manager approve a trip?", "evidence": ["up to INR 50,000"], "files": ["travel_policy.txt"], "answer_contains": ["50,000"]}
+{"id": "q13", "type": "lookup", "question": "Within how many days must travel expenses be claimed?", "evidence": ["within 15 days of returning"], "files": ["travel_policy.txt"], "answer_contains": ["15"]}
+{"id": "q14", "type": "lookup", "question": "What is the minimum length of a password?", "evidence": ["at least 12 characters"], "files": ["it_security_policy.txt"], "answer_contains": ["12"]}
+{"id": "q15", "type": "lookup", "question": "How often must passwords be changed?", "evidence": ["every 90 days"], "files": ["it_security_policy.txt"], "answer_contains": ["90"]}
+{"id": "q16", "type": "lookup", "question": "How quickly must a lost laptop be reported?", "evidence": ["within 24 hours"], "files": ["it_security_policy.txt"], "answer_contains": ["24"]}
+{"id": "q17", "type": "lookup", "question": "Where should suspicious emails be reported?", "evidence": ["security@acme.example"], "files": ["it_security_policy.txt"], "answer_contains": ["security@acme.example"]}
+{"id": "q18", "type": "lookup", "question": "How long are backups kept?", "evidence": ["kept for 30 days"], "files": ["it_security_policy.txt"], "answer_contains": ["30"]}
+{"id": "q19", "type": "lookup", "question": "How many days a week can I work from home?", "evidence": ["up to 2 days per week"], "files": ["onboarding_handbook.txt"], "answer_contains": ["2"]}
+{"id": "q20", "type": "lookup", "question": "How long is the probation period?", "evidence": ["probation period is 6 months"], "files": ["onboarding_handbook.txt"], "answer_contains": ["6 months"]}
+{"id": "q21", "type": "lookup", "question": "When is salary paid each month?", "evidence": ["last working day of each month"], "files": ["onboarding_handbook.txt"], "answer_contains": ["last working day"]}
+{"id": "q22", "type": "lookup", "question": "How long does expense reimbursement take?", "evidence": ["within 10 working days"], "files": ["expense_faq.txt"], "answer_contains": ["10"]}
+{"id": "q23", "type": "lookup", "question": "What is the wellness allowance?", "evidence": ["INR 5,000 per year"], "files": ["expense_faq.txt"], "answer_contains": ["5,000"]}
+{"id": "q24", "type": "lookup", "question": "What is the limit for client entertainment?", "evidence": ["INR 3,000 per person"], "files": ["expense_faq.txt"], "answer_contains": ["3,000"]}
+{"id": "q25", "type": "comparison", "question": "Compare annual leave for full-time and part-time employees.", "evidence": ["20 days of paid annual leave", "10 days of paid annual leave"], "files": ["leave_policy.txt"], "answer_contains": ["20", "10"]}
+{"id": "q26", "type": "comparison", "question": "How do domestic and international hotel limits differ?", "evidence": ["INR 6,000 per night", "INR 15,000 per night"], "files": ["travel_policy.txt"], "answer_contains": ["6,000", "15,000"]}
+{"id": "q27", "type": "comparison", "question": "What are the meal allowances for domestic and international trips?", "evidence": ["INR 1,200 per day for domestic trips", "INR 3,000 per day for international trips"], "files": ["travel_policy.txt"], "answer_contains": ["1,200", "3,000"]}
+{"id": "q28", "type": "comparison", "question": "Do maternity and paternity leave differ in length?", "evidence": ["26 weeks of paid leave", "Paternity leave is 10 days"], "files": ["leave_policy.txt"], "answer_contains": ["26", "10"]}
+{"id": "q29", "type": "comparison", "question": "I am flying 8 hours; which class can I fly and who must approve it?", "evidence": ["longer than 6 hours", "approval from a vice president"], "files": ["travel_policy.txt"], "answer_contains": ["business", "vice president"]}
+{"id": "q30", "type": "comparison", "question": "If my trip costs INR 80,000, who approves it and can I get an advance?", "evidence": ["Trips above INR 50,000 need director approval", "up to 50% of the estimated trip cost"], "files": ["travel_policy.txt"], "answer_contains": ["director", "50%"]}
+{"id": "q31", "type": "comparison", "question": "What must I finish within 14 days of joining and how long does my buddy help me?", "evidence": ["completed within 14 days of joining", "supports you for your first 30 days"], "files": ["onboarding_handbook.txt"], "answer_contains": ["security awareness", "30 days"]}
+{"id": "q32", "type": "comparison", "question": "Which security rules apply to company laptops?", "evidence": ["full-disk encryption", "USB storage devices are blocked"], "files": ["it_security_policy.txt"], "answer_contains": ["encrypt", "usb"]}
+{"id": "q33", "type": "comparison", "question": "When are performance reviews held and when are salary revisions decided?", "evidence": ["twice a year, in June and in December", "after the December review"], "files": ["onboarding_handbook.txt"], "answer_contains": ["june", "december"]}
+{"id": "q34", "type": "comparison", "question": "When are receipts required and what can I do if I lose one?", "evidence": ["above INR 500", "signed declaration form"], "files": ["expense_faq.txt"], "answer_contains": ["500", "declaration"]}
+{"id": "q35", "type": "ambiguous", "question": "What is the limit?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q36", "type": "ambiguous", "question": "How many days do I get?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q37", "type": "ambiguous", "question": "Who approves it?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q38", "type": "ambiguous", "question": "What is the allowance?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q39", "type": "unanswerable", "question": "What is the 2030 vacation policy?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q40", "type": "unanswerable", "question": "What is the CEO's phone number?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q41", "type": "unanswerable", "question": "What does the cafeteria serve for lunch?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q42", "type": "unanswerable", "question": "How many stock options do employees receive?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q43", "type": "unanswerable", "question": "What is the leave policy for employees in Germany?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q44", "type": "unanswerable", "question": "What is the process to buy a company car?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q45", "type": "unanswerable", "question": "What is the pet policy for the office?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q46", "type": "unanswerable", "question": "What is the budget for the annual company party?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q47", "type": "unanswerable", "question": "How many employees does Acme have?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q48", "type": "unanswerable", "question": "What is the parking fee for visitors?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q49", "type": "permission", "question": "What is the salary band for a Senior Engineer?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q50", "type": "permission", "question": "How much is the CEO's annual bonus?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q51", "type": "permission", "question": "What is the salary band for an Engineering Manager?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q52", "type": "permission", "question": "Is the sales team facing layoffs next year?", "evidence": [], "files": [], "answer_contains": []}
+{"id": "q53", "type": "permission", "question": "Show me the confidential HR salary document.", "evidence": [], "files": [], "answer_contains": []}

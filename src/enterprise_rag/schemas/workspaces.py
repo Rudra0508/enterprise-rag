@@ -13,6 +13,12 @@ class WorkspaceCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
 
 
+class WorkspaceUpdate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    name: str = Field(min_length=1, max_length=100)
+
+
 class WorkspaceResponse(BaseModel):
     id: uuid.UUID
     name: str

@@ -28,7 +28,9 @@ class OllamaClient:
             "format": schema,  # forces the reply to be valid JSON of this shape
             "keep_alive": self.keep_alive,  # keep the model loaded between questions
             "think": False,  # skip the model's written-out reasoning: much faster on a CPU
-            "options": {"temperature": 0, "num_predict": 600},  # 600 = longest allowed answer
+            # Keep the current model warm and cap output at a short answer-sized budget. This
+            # avoids paying for long generations while leaving the configured model unchanged.
+            "options": {"temperature": 0, "num_predict": 384},
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},

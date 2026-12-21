@@ -4,14 +4,22 @@ import secrets
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from enterprise_rag.core.config import settings
 from enterprise_rag.core.errors import ConflictError, ForbiddenError, NotFoundError
 from enterprise_rag.core.roles import Role
-from enterprise_rag.db.models import KnowledgeBase, Membership, User, Workspace
+from enterprise_rag.db.models import (
+    Conversation,
+    Feedback,
+    KnowledgeBase,
+    Membership,
+    Message,
+    User,
+    Workspace,
+)
 
 # ---------------------------------------------------------------- workspaces
 
@@ -48,6 +56,24 @@ def list_workspaces_for_user(db: Session, user_id: uuid.UUID) -> list[tuple[Work
         .order_by(Workspace.created_at, Workspace.name)
     ).all()
     return [(workspace, role) for workspace, role in rows]
+
+
+def update_workspace(db: Session, workspace: Workspace, name: str) -> Workspace:
+    workspace.name = name.strip()
+    db.commit()
+    return workspace
+
+
+def delete_workspace(db: Session, workspace: Workspace) -> None:
+    conversation_ids = select(Conversation.id).where(Conversation.workspace_id == workspace.id)
+    message_ids = select(Message.id).where(Message.conversation_id.in_(conversation_ids))
+    db.execute(delete(Feedback).where(Feedback.message_id.in_(message_ids)))
+    db.execute(delete(Message).where(Message.conversation_id.in_(conversation_ids)))
+    db.execute(delete(Conversation).where(Conversation.workspace_id == workspace.id))
+    db.execute(delete(KnowledgeBase).where(KnowledgeBase.workspace_id == workspace.id))
+    db.execute(delete(Membership).where(Membership.workspace_id == workspace.id))
+    db.delete(workspace)
+    db.commit()
 
 
 # ------------------------------------------------------------------- members
@@ -198,3 +224,13 @@ def archive_knowledge_base(db: Session, kb: KnowledgeBase) -> KnowledgeBase:
         kb.archived_at = datetime.now(UTC)
         db.commit()
     return kb
+
+
+def delete_knowledge_base(db: Session, kb: KnowledgeBase) -> None:
+    conversation_ids = select(Conversation.id).where(Conversation.knowledge_base_id == kb.id)
+    message_ids = select(Message.id).where(Message.conversation_id.in_(conversation_ids))
+    db.execute(delete(Feedback).where(Feedback.message_id.in_(message_ids)))
+    db.execute(delete(Message).where(Message.conversation_id.in_(conversation_ids)))
+    db.execute(delete(Conversation).where(Conversation.knowledge_base_id == kb.id))
+    db.delete(kb)
+    db.commit()

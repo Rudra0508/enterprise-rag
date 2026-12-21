@@ -7,6 +7,7 @@ start -> rewrite? -> retrieve+rerank -> strong evidence? -> answer
             +-- rewrite <----+      (no retries left, or no new query) -> give up
 """
 
+import re
 import uuid
 from dataclasses import dataclass
 from typing import TypedDict
@@ -21,6 +22,16 @@ from enterprise_rag.rag.retrieval import RetrievedChunk, retrieve
 from enterprise_rag.rag.rewriting import rewrite_query
 
 MAX_MODEL_CALLS = 4  # rewrite + up to 2 retry rewrites + the answer
+_CONTEXTUAL_FOLLOW_UP = re.compile(
+    r"^(?:and|also|what about|how about|for that)\b|"
+    r"\b(?:it|that|those|these|they|them|there|same|former|latter)\b",
+    re.IGNORECASE,
+)
+
+
+def needs_context_rewrite(question: str, history: list[tuple[str, str]]) -> bool:
+    """Only spend a model call rewriting a follow-up when it refers to prior context."""
+    return bool(history) and bool(_CONTEXTUAL_FOLLOW_UP.search(question.strip()))
 
 
 class RagState(TypedDict):
@@ -51,6 +62,8 @@ def run_rag(
     reranker,
     llm,
 ) -> RagResult:
+    rewrite_first = needs_context_rewrite(question, history)
+
     def rewrite(state: RagState) -> dict:
         new = rewrite_query(llm, question, history, state["queries"])
         calls = state["model_calls"] + 1
@@ -99,7 +112,7 @@ def run_rag(
         ("give_up", give_up),
     ):
         graph.add_node(name, node)
-    graph.add_conditional_edges(START, lambda s: "rewrite" if history else "search")
+    graph.add_conditional_edges(START, lambda s: "rewrite" if rewrite_first else "search")
     graph.add_conditional_edges("rewrite", after_rewrite, ["search", "give_up"])
     graph.add_conditional_edges("search", after_search, ["answer", "rewrite", "give_up"])
     graph.add_edge("answer", END)
@@ -107,7 +120,7 @@ def run_rag(
 
     final = graph.compile().invoke(
         {
-            "queries": [] if history else [question],
+            "queries": [] if rewrite_first else [question],
             "chunks": [],
             "best_score": None,
             "model_calls": 0,
